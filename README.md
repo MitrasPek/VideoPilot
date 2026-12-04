@@ -2,24 +2,16 @@
 
 VideoPilot is a local-first desktop application and processing engine for cataloguing, analyzing, searching and preparing travel footage for editing. The application is intended to run independently on Windows; VS Code and Copilot are optional development tools, not runtime dependencies.
 
-## Current source snapshot
+## Source snapshot
 
-The initial source snapshot is being onboarded from `VideoPilot_Source_Clean_2026-12-04.zip`. It contains the Python package, tests, configuration, SQL migrations and project documentation. The snapshot is a baseline for reconciliation, not a declaration that every planned feature is complete.
+The clean source snapshot has been uploaded to `source/VideoPilot_Source_Clean_2026-12-04.zip`.
 
-- Python package: `src/videopilot/`
-- Tests: `tests/`
-- Configuration: `config/default.toml`
-- Database migrations: `src/videopilot/db/migrations/`
-- Packaging and CLI entry points: `pyproject.toml`
-- Search design: `docs/search-architecture.md`
-- Project plan: `docs/PROJECT_PLAN.md`
-- Decisions: `docs/DECISIONS.md`
-- Work queue: `TASKS.md`
-- Agent handover: `HANDOVER.md`
+- 72 files, 145,533 bytes compressed, 542,366 bytes uncompressed
+- SHA-256: `4c61afb4cb6feed904a4e98c7eaa594ffaed897de218e6dcc3232343a417e823`
+- Includes the Python package, tests, SQL migrations, configuration, packaging metadata and source README.
+- Excludes Python bytecode/cache directories, generated `videopilot.egg-info` metadata and a timestamped backup of `config/default.toml`.
 
-## Important status caveat
-
-The source archive's README contains a readiness report and test/runtime claims recorded by its author. Those claims have not yet been independently rerun against this repository snapshot. Treat them as historical evidence, not as current verified CI results. The first engineering task is to reconcile the archive with the live Windows working copy and run the complete test suite in the intended environment.
+The ZIP is an uploaded baseline snapshot. The application source has not yet been extracted into the repository tree. See `HANDOVER.md` for the safe import procedure.
 
 ## Product principles
 
@@ -30,6 +22,14 @@ The source archive's README contains a readiness report and test/runtime claims 
 5. Preserve source media and previously successful results. Retries must not destroy confirmed outputs.
 6. DaVinci Resolve is the primary editing target. Verify actual API capabilities before relying on them.
 7. Extend and reuse working code. Do not rewrite the project from scratch without an explicit technical case.
+
+## Initial validation
+
+A Linux-host test run against the uploaded ZIP, with `PYTHONPATH=src`, produced **128 passed, 2 skipped, 2 failed**. The failures were:
+- `tests/test_catalog.py::test_windows_path_is_stored_without_separator_changes`: this test explicitly expects Windows path separators, but the test ran on Linux.
+- `tests/test_intelligence_foundation.py::test_knowledge_loader_is_read_only_and_separates_tasks_from_moments`: expected `ready`, received `not_available`; this requires investigation and a Windows rerun.
+
+This is not a Windows baseline and must not be presented as a fully passing test suite. See `docs/BASELINE_AUDIT.md`.
 
 ## Setup
 

@@ -4,21 +4,22 @@ Status labels: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`. Update this file when w
 
 ## P0: Establish a trustworthy baseline
 
-- [ ] **TODO** Upload and unpack the clean source snapshot into the repository, preserving the current repository history and screenshots.
-- [ ] **TODO** Compare the archive with the current Windows working copy and any Copilot changes. Identify the authoritative revision before merging.
-- [ ] **TODO** Inspect repository status, branches and commit history before modifying application code.
-- [ ] **TODO** Run the full test suite on the target Windows/Python environment. Record exact command, pass/skip/fail counts and failures.
+- [x] **DONE** Upload clean source snapshot to `source/VideoPilot_Source_Clean_2026-12-04.zip`; verify size and SHA-256.
+- [ ] **TODO** Extract source into the repository root on a feature branch, preserving existing documentation, screenshots and history.
+- [ ] **TODO** Compare archive with the active Windows working copy and any Copilot changes. Identify authoritative revision before merging.
+- [ ] **TODO** Run the full test suite on target Windows/Python 3.11 environment. Record exact command, pass/skip/fail counts and failures.
 - [ ] **TODO** Reconcile README status claims with independently verified results.
-- [ ] **TODO** Inspect the earlier VideoAnalyser source and document reusable modules, dependencies and migration path.
+- [ ] **TODO** Inspect earlier VideoAnalyser source and document reusable modules, dependencies and migration path.
 
-## P1: Architecture and workflow foundations
+## P1: Protect data and stabilize workflows
 
-- [ ] **TODO** Map existing implementation to the three independent workflows: technical cuts, transcription, semantic analysis.
+- [ ] **TODO** Fix retry safety: partial/failed analysis must not delete or replace the last successful frames/results until a new run completes and is verified.
+- [ ] **TODO** Map implementation to three independent workflows: technical cuts, transcription, semantic analysis.
 - [ ] **TODO** Identify current data model, migration state, provenance/fingerprints and retry behavior.
 - [ ] **TODO** Design/persist separate primary 10-second visual interval records and semantic scene aggregation records.
-- [ ] **TODO** Verify that re-running semantic aggregation does not repeat primary Vision processing.
-- [ ] **TODO** Verify retry safety for all successful analysis/transcription results.
-- [ ] **TODO** Implement explicit independent per-workflow states in the UI and core.
+- [ ] **TODO** Verify re-running semantic aggregation does not repeat primary Vision processing.
+- [ ] **TODO** Verify retry safety for transcription and semantic results as well as visual analysis.
+- [ ] **TODO** Implement explicit independent per-workflow states in UI and core.
 
 ## P2: Local AI and resource lifecycle
 
@@ -29,7 +30,7 @@ Status labels: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`. Update this file when w
 
 ## P3: DaVinci Resolve integration
 
-- [ ] **TODO** Inventory the current adapter and verified Resolve API operations.
+- [ ] **TODO** Inventory current adapter and verified Resolve API operations.
 - [ ] **TODO** Design stable media identity, source fingerprint and proxy/original relationships.
 - [ ] **TODO** Specify bidirectional sync, change tracking, conflict handling and user approval.
 - [ ] **TODO** Verify read/import/bin/marker/timeline/export operations on a separate test project.
